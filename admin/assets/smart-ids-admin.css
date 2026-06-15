@@ -1,0 +1,2652 @@
+/**
+ * Smart-IDS Admin Dashboard — Cyber-Ops HUD Theme
+ *
+ * Palette:
+ *   --sids-bg:      #0f172a  (slate-900)
+ *   --sids-card:    #1e293b  (slate-800)
+ *   --sids-border:  #334155  (slate-700)
+ *   --sids-text:    #94a3b8  (slate-400)
+ *   --sids-heading: #f1f5f9  (slate-100)
+ *   --sids-cyan:    #06b6d4  (cyan-500)
+ *   --sids-red:     #ef4444  (red-500)
+ *   --sids-orange:  #f59e0b  (amber-500)
+ *   --sids-green:   #10b981  (emerald-500)
+ */
+
+.smart-ids-wrap {
+    --sids-bg:      #0f172a;
+    --sids-card:    #1e293b;
+    --sids-border:  #334155;
+    --sids-text:    #94a3b8;
+    --sids-heading: #f1f5f9;
+    --sids-cyan:    #06b6d4;
+    --sids-red:     #ef4444;
+    --sids-orange:  #f59e0b;
+    --sids-green:   #10b981;
+    --sids-purple:  #8b5cf6;
+    --sids-blue:    #3b82f6;
+
+    max-width: 1440px;
+    margin-top: 10px;
+    color: var(--sids-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.smart-ids-wrap h1 {
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 24px;
+    color: var(--sids-heading);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.smart-ids-wrap h1::before {
+    content: '◈ ';
+    color: var(--sids-cyan);
+    text-shadow: 0 0 12px rgba(6,182,212,0.5);
+}
+
+/* ── Status Bar ── */
+.sids-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--sids-border);
+    border-radius: 12px;
+    padding: 14px 22px;
+    margin-bottom: 28px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.sids-status-bar .sids-status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sids-status-bar .sids-status-label {
+    color: var(--sids-text);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    opacity: 0.8;
+}
+
+.sids-status-bar .sids-status-value {
+    color: var(--sids-heading);
+    font-weight: 700;
+}
+
+.sids-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.sids-dot.online {
+    background: var(--sids-green);
+    box-shadow: 0 0 8px var(--sids-green), 0 0 16px rgba(16,185,129,0.3);
+    animation: sids-pulse-green 2s infinite;
+}
+
+.sids-dot.offline {
+    background: var(--sids-red);
+    box-shadow: 0 0 8px var(--sids-red);
+}
+
+.sids-dot.warning {
+    background: var(--sids-orange);
+    box-shadow: 0 0 8px var(--sids-orange);
+    animation: sids-pulse-orange 2s infinite;
+}
+
+@keyframes sids-pulse-green {
+    0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+    70%  { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+@keyframes sids-pulse-orange {
+    0%   { box-shadow: 0 0 0 0 rgba(245,158,11,0.5); }
+    70%  { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
+    100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+}
+
+/* ── Tab Navigation (glowing cyber tabs) ── */
+.sids-tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--sids-border);
+    border-radius: 12px;
+    padding: 6px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+.sids-tab-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--sids-text);
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.sids-tab-nav a:hover {
+    background: rgba(51, 65, 85, 0.4);
+    color: var(--sids-heading);
+}
+
+.sids-tab-nav a.active {
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--sids-cyan);
+    border-color: rgba(6, 182, 212, 0.4);
+    box-shadow: 0 0 16px rgba(6,182,212,0.15), inset 0 1px 0 rgba(6,182,212,0.1);
+}
+
+.sids-tab-nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: var(--sids-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--sids-cyan);
+}
+
+/* ── Grid & Cards ── */
+.sids-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.sids-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--sids-border);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.sids-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent, var(--sids-cyan));
+    box-shadow: 0 0 14px var(--accent, var(--sids-cyan));
+    opacity: 0.9;
+}
+
+.sids-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    border-color: rgba(255,255,255,0.08);
+}
+
+.sids-card-value {
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 10px;
+    color: var(--sids-heading);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    letter-spacing: -1.5px;
+}
+
+.sids-card-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sids-text);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 6px;
+}
+
+.sids-card.t-critical { --accent: var(--sids-red); }
+.sids-card.t-warn     { --accent: var(--sids-orange); }
+.sids-card.t-info     { --accent: var(--sids-cyan); }
+.sids-card.t-success  { --accent: var(--sids-green); }
+.sids-card.t-ml       { --accent: var(--sids-purple); }
+.sids-card.t-llm      { --accent: var(--sids-blue); }
+
+/* ── Section Panels ── */
+.sids-section {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    border: 1px solid var(--sids-border);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.sids-section h3 {
+    font-size: 13px;
+    margin: 0 0 22px 0;
+    color: var(--sids-heading);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.sids-section h3::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--sids-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(6,182,212,0.5);
+}
+
+/* ── Tables ──
+   Outer display:block turns the <table> itself into a scroll container
+   while preserving the inner table layout (CSS Display L3: outer=block,
+   inner=table). Caps height so long lists never push the page; sticky
+   thead keeps column headers visible while the user scrolls.
+   Use .sids-table-tall / .sids-table-short to override the cap per-table. */
+.sids-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100% !important;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 10px;
+    border: 1px solid var(--sids-border);
+    font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+    font-size: 12px;
+    display: block;
+    max-height: 480px;
+    overflow-y: auto;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+}
+
+.sids-table.sids-table-tall  { max-height: 720px; }
+.sids-table.sids-table-short { max-height: 320px; }
+.sids-table.sids-table-auto  { max-height: none; overflow: visible; display: table; }
+
+.sids-table thead th {
+    background: rgba(30, 41, 59, 0.98) !important;
+    border-bottom: 1px solid var(--sids-border) !important;
+    padding: 14px 16px !important;
+    font-weight: 700;
+    color: var(--sids-text);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-family: 'Inter', system-ui, sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    box-shadow: 0 1px 0 var(--sids-border);
+}
+
+.sids-table td {
+    padding: 12px 16px !important;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5) !important;
+    vertical-align: middle;
+    color: var(--sids-text);
+    font-size: 12px;
+}
+
+.sids-table tbody tr:hover td {
+    background: rgba(6, 182, 212, 0.04);
+}
+
+.sids-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Empty / loading / error states — placeholder rows use a single
+   <td colspan="N">. Center it and pad generously so the empty table still
+   reads as a real table, not a stranded label. The cell already auto-spans
+   all columns thanks to colspan, but we override the per-cell text-align
+   so the placeholder is visually centered, not left-stuck against col 1. */
+.sids-table tbody tr td[colspan] {
+    text-align: center !important;
+    padding: 28px 16px !important;
+    color: var(--sids-text);
+    opacity: 0.7;
+}
+.sids-table tbody tr td[colspan] em {
+    font-style: normal;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* When the table is empty (only a placeholder colspan row), revert from
+   `display: block` (the scroll container) back to `display: table`. There's
+   nothing to scroll, and a real table renders full width naturally,
+   bypassing the shrink-wrap pathology of block-outer + minimal-content.
+   :has() is supported in all current evergreen browsers; the rule simply
+   doesn't apply on older ones, falling back to the prior empty-state padding. */
+.sids-table:has(> tbody > tr:only-child > td[colspan]) {
+    display: table;
+    max-height: none;
+    overflow: visible;
+}
+
+/* ── Code / Inline Monospace ── */
+.sids-code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+    font-size: 11px;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: #7dd3fc;
+    border: 1px solid var(--sids-border);
+}
+
+pre.sids-code {
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--sids-border);
+    background: #020617;
+    color: #e2e8f0;
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+pre.sids-code::before {
+    content: '> ';
+    color: var(--sids-cyan);
+}
+
+/* ── Terminal Block ── */
+.sids-terminal {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 18px;
+    font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #4ade80;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.5);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.sids-terminal .sids-term-prompt {
+    color: var(--sids-cyan);
+    font-weight: 700;
+}
+
+.sids-terminal .sids-term-warn {
+    color: var(--sids-orange);
+}
+
+.sids-terminal .sids-term-err {
+    color: var(--sids-red);
+}
+
+.sids-terminal .sids-term-info {
+    color: #93c5fd;
+}
+
+/* ── Badges ── */
+.sids-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.sids-badge.critical {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--sids-red);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    box-shadow: 0 0 10px rgba(239,68,68,0.08);
+}
+
+.sids-badge.warn {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--sids-orange);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.sids-badge.info {
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--sids-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.sids-badge.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--sids-green);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* ── Health Boxes ── */
+.sids-health-ok {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-left: 3px solid var(--sids-green);
+    padding: 18px;
+    border-radius: 10px;
+    color: #6ee7b7;
+    font-size: 13px;
+    box-shadow: 0 0 12px rgba(16,185,129,0.05);
+}
+
+.sids-health-err {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-left: 3px solid var(--sids-red);
+    padding: 18px;
+    border-radius: 10px;
+    color: #fca5a5;
+    font-size: 13px;
+    box-shadow: 0 0 12px rgba(239,68,68,0.05);
+}
+
+/* ── Buttons ── */
+.sids-btn-primary {
+    background: linear-gradient(135deg, var(--sids-cyan) 0%, #0891b2 100%) !important;
+    border: none !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 11px !important;
+    letter-spacing: 0.5px;
+    padding: 9px 20px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(6,182,212,0.25);
+}
+
+.sids-btn-primary:hover {
+    box-shadow: 0 0 20px rgba(6,182,212,0.45);
+    transform: translateY(-1px);
+}
+
+.sids-btn-danger {
+    background: linear-gradient(135deg, var(--sids-red) 0%, #b91c1c 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 11px !important;
+    letter-spacing: 0.5px;
+    padding: 9px 20px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(239,68,68,0.25);
+}
+
+.sids-btn-danger:hover {
+    box-shadow: 0 0 20px rgba(239,68,68,0.45);
+    transform: translateY(-1px);
+}
+
+/* ── DataTables Overrides ── */
+.dataTables_wrapper {
+    color: var(--sids-text);
+}
+
+.dataTables_filter input {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid var(--sids-border) !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    width: 260px !important;
+    color: var(--sids-heading) !important;
+    font-size: 12px;
+    box-shadow: none !important;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.dataTables_filter input::placeholder {
+    color: #64748b;
+}
+
+.dataTables_length select {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid var(--sids-border) !important;
+    border-radius: 8px !important;
+    color: var(--sids-heading) !important;
+    padding: 6px 24px 6px 10px !important;
+}
+
+.dataTables_info {
+    color: #64748b !important;
+    font-size: 11px;
+}
+
+.dataTables_paginate .paginate_button {
+    padding: 6px 12px !important;
+    border: 1px solid var(--sids-border) !important;
+    border-radius: 6px !important;
+    margin-left: 6px !important;
+    background: rgba(30, 41, 59, 0.6) !important;
+    color: var(--sids-text) !important;
+    font-size: 12px;
+    transition: all 0.15s ease;
+}
+
+.dataTables_paginate .paginate_button:hover {
+    background: rgba(51, 65, 85, 0.6) !important;
+    color: var(--sids-heading) !important;
+    border-color: var(--sids-cyan) !important;
+    box-shadow: 0 0 8px rgba(6,182,212,0.15);
+}
+
+.dataTables_paginate .paginate_button.current {
+    background: var(--sids-cyan) !important;
+    color: #0f172a !important;
+    border-color: var(--sids-cyan) !important;
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(6,182,212,0.3);
+}
+
+.dataTables_paginate .paginate_button.disabled {
+    opacity: 0.25;
+}
+
+/* ── Map Placeholder ── */
+.sids-map-placeholder {
+    background: linear-gradient(135deg, rgba(15,23,42,0.8), rgba(2,6,23,0.9));
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    border: 1px dashed #334155;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* ── Maintenance Forms ── */
+.sids-maintenance-form {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+}
+
+.sids-maintenance-form:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* ── WordPress Button Overrides ── */
+.smart-ids-wrap .button {
+    background: rgba(51, 65, 85, 0.5);
+    border-color: var(--sids-border);
+    color: var(--sids-text);
+    transition: all 0.2s ease;
+    border-radius: 6px;
+}
+
+.smart-ids-wrap .button:hover {
+    background: rgba(71, 85, 105, 0.6);
+    border-color: var(--sids-cyan);
+    color: var(--sids-heading);
+}
+
+.smart-ids-wrap .button-primary {
+    background: linear-gradient(135deg, var(--sids-cyan), #0891b2) !important;
+    border: none !important;
+    color: #0f172a !important;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(6,182,212,0.25);
+}
+
+.smart-ids-wrap select,
+.smart-ids-wrap input[type="text"],
+.smart-ids-wrap input[type="number"],
+.smart-ids-wrap input[type="password"],
+.smart-ids-wrap input[type="url"] {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--sids-border);
+    color: var(--sids-heading);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* ── Scrollbar ── */
+.smart-ids-wrap ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.smart-ids-wrap ::-webkit-scrollbar-track {
+    background: var(--sids-bg);
+}
+.smart-ids-wrap ::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+.smart-ids-wrap ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* ── Responsive ── */
+@media screen and (max-width: 782px) {
+    .sids-grid { grid-template-columns: 1fr 1fr; }
+    .dataTables_filter input { width: 100% !important; }
+    .sids-status-bar { flex-direction: column; align-items: flex-start; }
+    .sids-tab-nav a { padding: 8px 14px; font-size: 11px; }
+}
+
+@media screen and (max-width: 480px) {
+    .sids-grid { grid-template-columns: 1fr; }
+    .sids-tab-nav { flex-direction: column; }
+}
+
+/* ============================================================
+   V4 chrome: Health Strip + Notifications Bell
+   ============================================================ */
+.sids-health-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--sids-card);
+    border: 1px solid var(--sids-border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.sids-health-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-right: 1px solid var(--sids-border);
+    line-height: 1.2;
+}
+.sids-health-cell:last-of-type { border-right: none; }
+.sids-health-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sids-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.sids-health-detail {
+    font-size: 11px;
+    color: var(--sids-text);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+.sids-dot.green   { background: var(--sids-green);  box-shadow: 0 0 10px rgba(16,185,129,0.6); }
+.sids-dot.yellow  { background: var(--sids-orange); box-shadow: 0 0 10px rgba(245,158,11,0.6); }
+.sids-dot.red     { background: var(--sids-red);    box-shadow: 0 0 10px rgba(239,68,68,0.6); animation: sids-pulse 1.4s ease-in-out infinite; }
+.sids-dot.gray    { background: #475569; }
+.sids-dot.loading { background: #475569; opacity: 0.5; animation: sids-pulse 1s ease-in-out infinite; }
+@keyframes sids-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.sids-bell {
+    position: relative;
+    margin-left: auto;
+    color: var(--sids-text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+.sids-bell:hover { background: rgba(255,255,255,0.04); }
+.sids-bell .dashicons { font-size: 18px; width: 18px; height: 18px; }
+.sids-bell-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: var(--sids-red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0 6px;
+    line-height: 16px;
+    min-width: 16px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.sids-health-clock {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--sids-text);
+    margin-left: 12px;
+}
+
+/* ── Review landing page ── */
+.sids-review-card { max-width: 760px; }
+.sids-review-success { color: var(--sids-green);  font-weight: 600; padding: 10px; border-left: 3px solid var(--sids-green);  background: rgba(16,185,129,0.08); }
+.sids-review-error   { color: var(--sids-red);    font-weight: 600; padding: 10px; border-left: 3px solid var(--sids-red);    background: rgba(239,68,68,0.08); }
+.sids-review-warn    { color: var(--sids-orange); font-weight: 600; padding: 10px; border-left: 3px solid var(--sids-orange); background: rgba(245,158,11,0.08); }
+.sids-review-info    { color: var(--sids-cyan);   font-weight: 600; padding: 10px; border-left: 3px solid var(--sids-cyan);   background: rgba(6,182,212,0.08); }
+
+/* ── Dashboard live blocks ── */
+.sids-activity-feed { list-style: none; padding: 0; margin: 0; max-height: 380px; overflow-y: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; }
+.sids-activity-feed li { padding: 6px 0; border-bottom: 1px dashed var(--sids-border); }
+.sids-feed-time    { color: var(--sids-text); opacity: 0.75; }
+.sids-feed-source  { font-weight: 700; margin: 0 6px; color: var(--sids-heading); }
+.sids-feed-attack  { color: var(--sids-red); }
+.sids-feed-layer0  { color: var(--sids-orange); }
+.sids-feed-ip      { color: var(--sids-cyan); margin-right: 6px; }
+.sids-feed-ip a    { color: var(--sids-cyan); text-decoration: none; border-bottom: 1px dotted var(--sids-cyan); }
+.sids-feed-ip a:hover { color: #67e8f9; }
+.sids-feed-summary { color: var(--sids-text); }
+
+/* Card-row layout for the live feed. Each row is grid:
+     [dot] [time] [event pill] [ip chip] [summary…flex] [actions] */
+.sids-feed-row {
+    display: grid;
+    grid-template-columns: 10px 145px auto auto 1fr auto;
+    column-gap: 10px;
+    align-items: center;
+    padding: 7px 4px;
+}
+.sids-feed-row:hover { background: rgba(255,255,255,0.03); }
+.sids-feed-event-pill { font-size: 10.5px; padding: 1px 7px; letter-spacing: 0.3px; }
+.sids-feed-summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sids-feed-sev {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.sids-feed-sev-high { background: #f87171; box-shadow: 0 0 6px rgba(248,113,113,0.6); }
+.sids-feed-sev-mid  { background: #facc15; box-shadow: 0 0 6px rgba(250,204,21,0.5); }
+.sids-feed-sev-info { background: #22d3ee; box-shadow: 0 0 6px rgba(34,211,238,0.5); }
+.sids-feed-sev-low  { background: #6b7280; }
+
+.sids-feed-actions { display: inline-flex; gap: 3px; }
+.sids-feed-actions .sids-icon-btn { padding: 2px 6px; font-size: 12px; }
+
+/* Toolbar above the feed: pause/refresh sit to the right of the heading. */
+.sids-feed-controls { display: inline-flex; gap: 6px; align-items: center; margin-left: 8px; }
+
+/* Chip bar — slim, scrollable on overflow, distinct from the Threats filters. */
+.sids-feed-chipbar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 6px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--sids-border);
+}
+.sids-feed-chipbar .sids-chip {
+    background: transparent;
+    border: 1px solid var(--sids-border);
+    color: var(--sids-text);
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 11px;
+}
+.sids-feed-chipbar .sids-chip:hover { border-color: rgba(34,211,238,0.55); color: #67e8f9; }
+.sids-feed-chipbar .sids-chip.sids-chip-active {
+    background: rgba(34,211,238,0.12);
+    border-color: var(--sids-cyan);
+    color: #67e8f9;
+}
+
+/* ============================================================
+   V4 Phase 2: Threat filter chips
+   ============================================================ */
+.sids-filters {
+    background: var(--sids-card);
+    border: 1px solid var(--sids-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+.sids-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 6px 0;
+}
+.sids-filter-row + .sids-filter-row {
+    border-top: 1px dashed var(--sids-border);
+    margin-top: 6px;
+}
+.sids-filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sids-heading);
+    min-width: 70px;
+}
+.sids-chip {
+    background: transparent;
+    border: 1px solid var(--sids-border);
+    color: var(--sids-text);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.sids-chip:hover {
+    border-color: var(--sids-cyan);
+    color: var(--sids-heading);
+}
+.sids-chip.active {
+    background: var(--sids-cyan);
+    border-color: var(--sids-cyan);
+    color: #001018;
+}
+.sids-filter-input {
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+    color: var(--sids-heading);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    min-width: 200px;
+}
+.sids-filter-input:focus {
+    outline: none;
+    border-color: var(--sids-cyan);
+}
+.sids-filter-clear {
+    margin-left: 4px;
+}
+.sids-filter-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--sids-text);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* clickable threat rows */
+[data-sids-threat-row] { cursor: pointer; }
+[data-sids-threat-row]:hover { background: rgba(6,182,212,0.06); }
+
+/* ============================================================
+   V4 Phase 2: Forensics drawer
+   ============================================================ */
+.sids-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.55);
+    z-index: 99998;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+}
+.sids-drawer-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.sids-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(820px, 95vw);
+    background: var(--sids-card);
+    border-left: 1px solid var(--sids-border);
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.45);
+    z-index: 99999;
+    transform: translateX(100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    color: var(--sids-text);
+    font-family: 'Inter', system-ui, sans-serif;
+}
+.sids-drawer.open {
+    transform: translateX(0);
+}
+.sids-drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--sids-border);
+}
+.sids-drawer-event {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: var(--sids-heading);
+    font-weight: 700;
+    font-size: 14px;
+}
+.sids-drawer-meta {
+    font-size: 11px;
+    color: var(--sids-text);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-drawer-close {
+    background: none;
+    border: none;
+    color: var(--sids-text);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.sids-drawer-close:hover { color: var(--sids-heading); }
+.sids-drawer-body {
+    padding: 16px 22px;
+    overflow-y: auto;
+    flex: 1;
+}
+.sids-drawer-body h4 {
+    color: var(--sids-heading);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 18px 0 8px;
+}
+.sids-drawer-body pre.sids-code {
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    max-height: 280px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.sids-drawer-table { width: 100%; font-size: 12px; }
+.sids-drawer-table th {
+    text-align: left;
+    color: var(--sids-text);
+    padding: 4px 8px 4px 0;
+    font-weight: 500;
+    width: 130px;
+}
+.sids-drawer-table td {
+    color: var(--sids-heading);
+    padding: 4px 0;
+}
+.sids-drawer-related {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+}
+.sids-drawer-related li {
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--sids-border);
+}
+.sids-drawer-loading {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--sids-text);
+}
+
+/* ============================================================
+   V4 Phase 3: Settings page — Test row + rule diagram + Infrastructure checklist
+   ============================================================ */
+.sids-settings-form .form-table th { color: var(--sids-heading); font-weight: 600; }
+.sids-settings-form .form-table input[type="text"],
+.sids-settings-form .form-table input[type="url"],
+.sids-settings-form .form-table input[type="password"],
+.sids-settings-form .form-table select,
+.sids-settings-form .form-table textarea {
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    color: var(--sids-heading);
+    border-radius: 6px;
+}
+.sids-settings-form .description { color: var(--sids-text); font-size: 11px; }
+
+.sids-test-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+}
+.sids-test-result {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    display: none;
+}
+.sids-test-result.ok       { display: inline-block; background: rgba(16,185,129,0.10); color: var(--sids-green);  border: 1px solid rgba(16,185,129,0.25); }
+.sids-test-result.fail     { display: inline-block; background: rgba(239,68,68,0.10);  color: var(--sids-red);    border: 1px solid rgba(239,68,68,0.25); }
+.sids-test-result.loading  { display: inline-block; background: rgba(148,163,184,0.10); color: var(--sids-text); border: 1px solid var(--sids-border); }
+
+/* Locked rule diagram */
+.sids-rule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.sids-rule-table th {
+    text-align: left;
+    padding: 8px 12px;
+    color: var(--sids-heading);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--sids-border);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-rule-table td {
+    padding: 8px 12px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    border-bottom: 1px dashed var(--sids-border);
+}
+.sids-rule-block { color: var(--sids-red); }
+.sids-rule-quar  { color: var(--sids-orange); }
+.sids-rule-pass  { color: var(--sids-green); }
+
+/* Infrastructure checklist */
+.sids-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.sids-infra-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.sids-infra-table th {
+    text-align: left;
+    color: var(--sids-text);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--sids-border);
+}
+.sids-infra-table td {
+    padding: 8px 10px;
+    border-bottom: 1px dashed var(--sids-border);
+    color: var(--sids-heading);
+    vertical-align: top;
+}
+.sids-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+.sids-pill-green  { background: rgba(16,185,129,0.18); color: var(--sids-green); }
+.sids-pill-yellow { background: rgba(245,158,11,0.18); color: var(--sids-orange); }
+.sids-pill-warn   { background: rgba(245,158,11,0.18); color: var(--sids-orange); }
+.sids-pill-red    { background: rgba(239,68,68,0.18); color: var(--sids-red); }
+.sids-pill-gray   { background: rgba(148,163,184,0.18); color: var(--sids-text); }
+
+.sids-infra-fix code {
+    display: block;
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    cursor: pointer;
+}
+.sids-infra-fix code:hover { border-color: var(--sids-cyan); }
+.sids-infra-copied {
+    color: var(--sids-green);
+    font-weight: 700;
+    font-size: 11px;
+}
+
+/* ============================================================
+   V4 Phase 4: Defense Layer panels
+   ============================================================ */
+.sids-section-sub { font-size: 11px; color: var(--sids-text); margin-left: 10px; }
+
+/* Layer 0 panel */
+.sids-l0-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+    gap: 20px;
+    align-items: start;
+}
+.sids-l0-deployment h4, .sids-l0-histogram h4 {
+    color: var(--sids-heading);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 8px;
+}
+.sids-l0-flags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+}
+.sids-l0-flags li {
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sids-text);
+}
+.sids-l0-flags .sids-dot { width: 8px; height: 8px; }
+
+.sids-histogram-bars { display: flex; flex-direction: column; gap: 6px; }
+.sids-histogram-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 50px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+.sids-histogram-label { color: var(--sids-text); }
+.sids-histogram-bar {
+    height: 14px;
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+.sids-histogram-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+.sids-histogram-count {
+    text-align: right;
+    color: var(--sids-heading);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+}
+
+/* Traps grid */
+.sids-traps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.sids-trap-card {
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+.sids-trap-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.sids-trap-card-title {
+    font-weight: 700;
+    color: var(--sids-heading);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.sids-trap-card-body { margin: 0; font-size: 12px; }
+.sids-trap-card-body dt {
+    color: var(--sids-text);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 8px;
+}
+.sids-trap-card-body dd {
+    margin: 2px 0 0;
+    color: var(--sids-heading);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-canary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+}
+.sids-canary-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--sids-border);
+}
+.sids-canary-list li:last-child { border-bottom: none; }
+.sids-canary-detail {
+    color: var(--sids-text);
+    font-size: 10px;
+    margin-left: auto;
+}
+
+/* Trap-card subtitle under the title — explains in one line what the trap is for. */
+.sids-trap-card-tagline {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    color: var(--sids-text);
+    opacity: 0.7;
+    max-width: 32em;
+    line-height: 1.4;
+}
+
+/* Hero number for HoneyToken — big "attackers caught" counter. */
+.sids-trap-hero {
+    text-align: center;
+    padding: 18px 0 14px;
+    border-top: 1px dashed var(--sids-border);
+    border-bottom: 1px dashed var(--sids-border);
+    margin: 14px 0;
+}
+.sids-trap-hero-num {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-trap-hero-num.sids-hero-zero { color: #4ade80; }
+.sids-trap-hero-num.sids-hero-bad  { color: #f87171; }
+.sids-trap-hero-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sids-text);
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+/* Filename row gets a small copy button. */
+.sids-trap-filename { word-break: break-all; }
+
+/* Action buttons row at the bottom of each trap card. */
+.sids-trap-actions {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--sids-border);
+}
+
+/* Decoy Credentials list — clearer status icons + missing state. */
+.sids-canary-status {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 11px;
+}
+.sids-canary-green { background: rgba(34,197,94,0.18); color: #4ade80; }
+.sids-canary-red   { background: rgba(239,68,68,0.18); color: #f87171; }
+.sids-canary-missing { color: #f87171; opacity: 0.85; }
+
+/* Explanatory note under the Decoy list. */
+.sids-trap-note {
+    margin: 12px 0 0;
+    padding: 8px 10px;
+    background: rgba(34,211,238,0.06);
+    border-left: 3px solid var(--sids-cyan);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--sids-text);
+    line-height: 1.5;
+}
+
+/* Brute Force jail row states */
+.sids-bf-active td  { color: var(--sids-heading); }
+.sids-bf-expired td { color: var(--sids-text); opacity: 0.55; }
+
+/* Layer 3 telemetry strip */
+.sids-l3-telemetry {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+.sids-l3-cell {
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-width: 160px;
+}
+.sids-l3-key {
+    color: var(--sids-text);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.sids-l3-val {
+    color: var(--sids-heading);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* XAI Lab row hover */
+.sids-xai-row { cursor: pointer; }
+.sids-xai-row:hover { background: rgba(6,182,212,0.06); }
+
+@media (max-width: 900px) {
+    .sids-l0-grid { grid-template-columns: 1fr; }
+    .sids-traps-grid { grid-template-columns: 1fr; }
+    .sids-histogram-row { grid-template-columns: 160px 1fr 40px; }
+}
+
+/* ============================================================
+   V4 Phase 5: Action Center — live scan progress
+   ============================================================ */
+.sids-action-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.sids-scan-select {
+    background: var(--sids-bg);
+    color: var(--sids-heading);
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    min-width: 220px;
+}
+.sids-scan-progress {
+    margin-top: 14px;
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+.sids-scan-progress-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+.sids-scan-state {
+    background: var(--sids-cyan);
+    color: #001018;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-scan-step {
+    color: var(--sids-heading);
+    flex: 1;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+}
+.sids-scan-percent {
+    color: var(--sids-cyan);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-scan-bar {
+    height: 10px;
+    background: var(--sids-card);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--sids-border);
+}
+.sids-scan-bar > span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sids-cyan), var(--sids-blue));
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sids-scan-bar > span.sids-bar-done { background: var(--sids-green); }
+.sids-scan-bar > span.sids-bar-fail { background: var(--sids-red); }
+.sids-scan-current {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--sids-text);
+}
+.sids-scan-current-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: 6px;
+}
+.sids-scan-progress .sids-terminal {
+    background: #020617;
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+    color: var(--sids-cyan);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    margin-top: 10px;
+    max-height: 220px;
+    overflow: auto;
+    padding: 10px 12px;
+    white-space: pre-wrap;
+}
+.sids-scan-summary {
+    margin-top: 14px;
+    background: rgba(16,185,129,0.06);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--sids-heading);
+}
+.sids-scan-summary h4 {
+    margin: 0 0 8px;
+    color: var(--sids-green);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.sids-summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+}
+.sids-summary-line span    { color: var(--sids-text); }
+.sids-summary-line strong  { color: var(--sids-heading); font-weight: 700; }
+
+/* ============================================================
+   V4 Phase 6: XAI Forensics Lab
+   ============================================================ */
+.sids-forensics-header { margin: 18px 0; }
+.sids-forensics-card {
+    background: var(--sids-card);
+    border: 1px solid var(--sids-border);
+    border-radius: 12px;
+    padding: 18px 22px;
+}
+.sids-forensics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    padding: 8px 0;
+}
+.sids-forensics-row + .sids-forensics-row { border-top: 1px dashed var(--sids-border); }
+.sids-forensics-row dl { margin: 0; }
+.sids-forensics-row dt {
+    color: var(--sids-text);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+}
+.sids-forensics-row dd {
+    margin: 4px 0 0;
+    color: var(--sids-heading);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    word-break: break-all;
+}
+.sids-forensics-loading { padding: 30px; text-align: center; color: var(--sids-text); }
+
+/* Rule diagram — active branch highlight */
+.sids-rule-active {
+    background: rgba(6, 182, 212, 0.08);
+    border-left: 3px solid var(--sids-cyan);
+}
+.sids-rule-active th {
+    color: var(--sids-cyan);
+    font-weight: 700;
+}
+.sids-forensics-route-summary {
+    color: var(--sids-text);
+    font-size: 12px;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* Radar + feature table */
+.sids-radar-controls { display: flex; gap: 8px; }
+.sids-radar-wrap {
+    position: relative;
+    height: 320px;
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+}
+.sids-feature-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+.sids-feature-grid th.sids-feature-group {
+    text-align: left;
+    color: var(--sids-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10px;
+    padding: 8px 10px 8px 0;
+    vertical-align: top;
+    width: 110px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-feature-grid td {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--sids-border);
+    color: var(--sids-heading);
+}
+.sids-feature-chip {
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 2px 8px;
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: var(--sids-text);
+}
+.sids-feature-chip strong { color: var(--sids-heading); margin-left: 4px; }
+
+/* LLM panel */
+.sids-llm-card {
+    border-radius: 10px;
+    padding: 14px 18px;
+    border: 1px solid;
+}
+.sids-llm-malicious  { background: rgba(239,68,68,0.08);  border-color: rgba(239,68,68,0.3); }
+.sids-llm-benign     { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.3); }
+.sids-llm-suspicious { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3); }
+.sids-llm-uncertain  { background: rgba(148,163,184,0.06); border-color: var(--sids-border); }
+.sids-llm-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.sids-llm-verdict {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-llm-malicious  .sids-llm-verdict { color: var(--sids-red); }
+.sids-llm-benign     .sids-llm-verdict { color: var(--sids-green); }
+.sids-llm-suspicious .sids-llm-verdict { color: var(--sids-orange); }
+.sids-llm-uncertain  .sids-llm-verdict { color: var(--sids-text); }
+.sids-llm-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--sids-text);
+    flex-wrap: wrap;
+}
+.sids-llm-reason {
+    color: var(--sids-heading);
+    line-height: 1.55;
+    font-size: 13px;
+}
+.sids-llm-loading { padding: 30px; text-align: center; color: var(--sids-text); }
+.sids-llm-fail    { padding: 14px; color: var(--sids-red); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; background: rgba(239,68,68,0.06); }
+
+/* Code viewer */
+.sids-code-viewer .sids-code-meta {
+    color: var(--sids-text);
+    font-size: 11px;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.sids-code-table {
+    width: 100%;
+    background: var(--sids-bg);
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow: hidden;
+    border-collapse: collapse;
+}
+.sids-code-table td { padding: 0 8px; vertical-align: top; }
+.sids-code-ln {
+    color: var(--sids-text);
+    opacity: 0.5;
+    text-align: right;
+    width: 50px;
+    border-right: 1px solid var(--sids-border);
+    user-select: none;
+    background: rgba(0,0,0,0.15);
+}
+.sids-code-line {
+    color: var(--sids-heading);
+    white-space: pre;
+    overflow-x: auto;
+}
+.sids-code-line .t-tag    { color: #f59e0b; font-weight: 700; }
+.sids-code-line .t-str    { color: #10b981; }
+.sids-code-line .t-com    { color: #64748b; font-style: italic; }
+.sids-code-line .t-danger { color: #ef4444; font-weight: 600; }
+.sids-code-line .t-var    { color: #06b6d4; }
+
+/* ============================================================
+   V4 Phase 7: PFE Report launcher card (Admin tab)
+   ============================================================ */
+.sids-report-launcher {
+    border-left: 4px solid var(--sids-cyan);
+    background: linear-gradient(135deg, rgba(6,182,212,0.06), rgba(59,130,246,0.04));
+}
+.sids-report-launcher form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+.sids-report-launcher select {
+    background: var(--sids-bg);
+    color: var(--sids-heading);
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+/* ============================================================
+   Contrast pass — pull every WP-default-styled element into the dark theme.
+   Anything inside .smart-ids-wrap that was readable on white but invisible on dark.
+   ============================================================ */
+
+/* Form-table (Settings API) labels + values */
+.smart-ids-wrap .form-table th,
+.smart-ids-wrap .form-table th label,
+.smart-ids-wrap .form-table caption {
+    color: var(--sids-heading) !important;
+    font-weight: 600;
+}
+.smart-ids-wrap .form-table td,
+.smart-ids-wrap .form-table td p,
+.smart-ids-wrap .form-table fieldset legend {
+    color: var(--sids-text) !important;
+}
+
+/* Generic text + section headings */
+.smart-ids-wrap h2,
+.smart-ids-wrap h3,
+.smart-ids-wrap h4,
+.smart-ids-wrap h5,
+.smart-ids-wrap h6,
+.smart-ids-wrap legend,
+.smart-ids-wrap strong,
+.smart-ids-wrap b,
+.smart-ids-wrap dt {
+    color: var(--sids-heading);
+}
+
+.smart-ids-wrap p,
+.smart-ids-wrap li,
+.smart-ids-wrap label,
+.smart-ids-wrap .description,
+.smart-ids-wrap p.description,
+.smart-ids-wrap em,
+.smart-ids-wrap small {
+    color: var(--sids-text);
+}
+
+/* Inputs / selects / textareas — global, not just inside .sids-settings-form */
+.smart-ids-wrap input[type="text"],
+.smart-ids-wrap input[type="url"],
+.smart-ids-wrap input[type="email"],
+.smart-ids-wrap input[type="password"],
+.smart-ids-wrap input[type="search"],
+.smart-ids-wrap input[type="number"],
+.smart-ids-wrap input[type="tel"],
+.smart-ids-wrap select,
+.smart-ids-wrap textarea {
+    background: var(--sids-bg);
+    color: var(--sids-heading);
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+}
+.smart-ids-wrap input::placeholder,
+.smart-ids-wrap textarea::placeholder {
+    color: var(--sids-text);
+    opacity: 0.55;
+}
+.smart-ids-wrap input:focus,
+.smart-ids-wrap select:focus,
+.smart-ids-wrap textarea:focus {
+    border-color: var(--sids-cyan);
+    box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.18);
+    outline: none;
+}
+
+/* Links — replace WP default blue with our cyan */
+.smart-ids-wrap a {
+    color: var(--sids-cyan);
+    text-decoration: none;
+}
+.smart-ids-wrap a:hover {
+    color: #67e8f9;
+    text-decoration: underline;
+}
+
+/* Inline code + pre — readable on dark */
+.smart-ids-wrap :not(.sids-code-line) > code,
+.smart-ids-wrap pre {
+    background: var(--sids-bg);
+    color: var(--sids-heading);
+    border: 1px solid var(--sids-border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+}
+
+/* WP admin notices — keep them readable on dark by giving them a real background */
+.smart-ids-wrap .notice,
+.smart-ids-wrap .updated,
+.smart-ids-wrap .error {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-left-width: 4px;
+}
+.smart-ids-wrap .notice p,
+.smart-ids-wrap .updated p,
+.smart-ids-wrap .error p {
+    color: #0f172a !important;
+}
+
+/* DataTables search box, pagination — also inherited light styles */
+.smart-ids-wrap .dataTables_filter input,
+.smart-ids-wrap .dataTables_length select {
+    background: var(--sids-bg);
+    color: var(--sids-heading);
+    border: 1px solid var(--sids-border);
+}
+.smart-ids-wrap .dataTables_info,
+.smart-ids-wrap .dataTables_paginate,
+.smart-ids-wrap .dataTables_length label,
+.smart-ids-wrap .dataTables_filter label {
+    color: var(--sids-text);
+}
+
+/* WP buttons should still pop on dark */
+.smart-ids-wrap .button,
+.smart-ids-wrap .button-secondary {
+    background: var(--sids-card);
+    color: var(--sids-heading);
+    border: 1px solid var(--sids-border);
+}
+.smart-ids-wrap .button:hover {
+    border-color: var(--sids-cyan);
+    color: var(--sids-cyan);
+}
+
+/* ============================================================
+   .widefat override — WP core sets color:#2c3338 on thead/tfoot th/td
+   which is invisible on our dark cards. Explicit match-specificity here.
+   ============================================================ */
+.smart-ids-wrap .widefat,
+.smart-ids-wrap .widefat tbody,
+.smart-ids-wrap .widefat thead,
+.smart-ids-wrap .widefat tfoot {
+    background: var(--sids-card);
+    border-color: var(--sids-border);
+}
+.smart-ids-wrap .widefat thead tr th,
+.smart-ids-wrap .widefat thead tr td,
+.smart-ids-wrap .widefat tfoot tr th,
+.smart-ids-wrap .widefat tfoot tr td {
+    color: var(--sids-heading) !important;
+    background: var(--sids-bg);
+    border-bottom: 1px solid var(--sids-border);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+}
+.smart-ids-wrap .widefat tbody tr td,
+.smart-ids-wrap .widefat tbody tr th {
+    color: var(--sids-text) !important;
+    border-bottom: 1px solid var(--sids-border);
+    background: transparent;
+}
+.smart-ids-wrap .widefat.striped tbody > tr:nth-child(odd) > td,
+.smart-ids-wrap .widefat.striped tbody > tr:nth-child(odd) > th,
+.smart-ids-wrap .widefat > tbody > tr.alternate > td {
+    background: rgba(255, 255, 255, 0.02);
+}
+.smart-ids-wrap .widefat tbody tr:hover > td,
+.smart-ids-wrap .widefat tbody tr:hover > th {
+    background: rgba(6, 182, 212, 0.06);
+    color: var(--sids-heading) !important;
+}
+
+/* Code chips inside tables stay highlighted, just on the new bg */
+.smart-ids-wrap .widefat tbody tr td code,
+.smart-ids-wrap .widefat tbody tr td .sids-code {
+    color: var(--sids-cyan);
+    background: rgba(6, 182, 212, 0.08);
+    border-color: rgba(6, 182, 212, 0.2);
+}
+
+/* Empty-state <em> rows like "Loading…" / "No entries" */
+.smart-ids-wrap .widefat tbody tr td em {
+    color: var(--sids-text);
+    opacity: 0.7;
+}
+
+/* ============================================================
+   Last-mile contrast fixes — beats remaining WP core rules.
+   ============================================================ */
+
+/* WP core sets .form-wrap p / p.description to #646970 (dim gray).
+   That's deliberately muted on white but becomes near-invisible on slate-900. */
+.smart-ids-wrap p.description,
+.smart-ids-wrap .form-wrap p,
+.smart-ids-wrap .form-table p.description,
+.smart-ids-wrap span.description {
+    color: var(--sids-text) !important;
+    opacity: 0.95;
+}
+
+/* Buttons — bumped color from sids-text (slate-400) to sids-heading (slate-100). 
+   Slate-400 on slate-700 = ~3.0:1 (below AA). Slate-100 on slate-700 = ~9:1. */
+.smart-ids-wrap .button,
+.smart-ids-wrap .button-secondary,
+.smart-ids-wrap .button-primary,
+.smart-ids-wrap input[type="submit"].button {
+    color: var(--sids-heading) !important;
+}
+.smart-ids-wrap .button:hover,
+.smart-ids-wrap .button-secondary:hover {
+    color: var(--sids-cyan) !important;
+}
+
+/* Belt + braces on .widefat in case the previous override loaded before WP core.
+   This block uses table.widefat to add a tag specificity bump. */
+.smart-ids-wrap table.widefat thead tr th,
+.smart-ids-wrap table.widefat thead tr td,
+.smart-ids-wrap table.widefat tfoot tr th,
+.smart-ids-wrap table.widefat tfoot tr td {
+    color: var(--sids-heading) !important;
+}
+.smart-ids-wrap table.widefat tbody tr td,
+.smart-ids-wrap table.widefat tbody tr th {
+    color: var(--sids-text) !important;
+}
+
+/* ============================================================
+   ROOT FIX — .smart-ids-wrap had no background of its own, so WP's
+   white admin canvas was showing through behind our slate-100 text.
+   Give the wrap a dark canvas and extend it to the WP body so the
+   chrome around the wrap looks intentional, not orphaned.
+   ============================================================ */
+body.toplevel_page_smart-ids,
+body[class*="_page_smart-ids"] {
+    background: #0a0f1f;
+}
+
+.smart-ids-wrap {
+    background: var(--sids-bg);
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin: 16px 20px 16px 0;
+    min-height: calc(100vh - 64px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+                0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* WordPress admin notice container respects this canvas */
+body.toplevel_page_smart-ids #wpbody-content,
+body[class*="_page_smart-ids"] #wpbody-content {
+    background: transparent;
+}
+
+/* Headings should now read against the dark canvas, not against the WP white */
+.smart-ids-wrap h1 {
+    color: var(--sids-heading);
+}
+
+/* Inputs/selects/buttons borders pop a little brighter against the new bg */
+.smart-ids-wrap input,
+.smart-ids-wrap select,
+.smart-ids-wrap textarea {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+/* When user lands on a sub-page that's not behind .smart-ids-wrap (e.g. the
+   review landing render_review_landing wraps inside .wrap.smart-ids-wrap, OK;
+   but render_report_page is a fully self-contained light HTML page and should
+   NOT be affected — its body class won't match any of the above selectors). */
+
+/* ============================================================
+   Threat Map height containment — stop the Chart.js infinite-grow loop
+   ============================================================ */
+.smart-ids-wrap .sids-threat-map-wrap {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #020617;
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    padding: 8px;
+    overflow: hidden;
+}
+.smart-ids-wrap .sids-threat-map-wrap > canvas {
+    position: absolute !important;
+    inset: 8px !important;
+    width: calc(100% - 16px) !important;
+    height: calc(100% - 16px) !important;
+}
+
+/* ============================================================
+   FIM Baseline — scroll container with sticky header.
+   Caps the table at 420px while keeping the search input, total
+   count, and column headers always visible.
+   ============================================================ */
+.smart-ids-wrap .sids-fim-scroll {
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    background: var(--sids-bg);
+    /* Smooth scrolling on long lists */
+    scrollbar-gutter: stable;
+}
+
+.smart-ids-wrap .sids-fim-scroll > table.widefat {
+    margin: 0;
+    border: 0;
+    /* Container provides the rounded edges */
+    border-radius: 0;
+}
+
+.smart-ids-wrap .sids-fim-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    /* Opaque so scrolled-under rows don't bleed through */
+    background: var(--sids-bg);
+    box-shadow: 0 1px 0 var(--sids-border);
+}
+
+/* ============================================================
+   Targeted scan picker — revealed under the Action Center when
+   "Targeted File Scan" is selected. Two-column grid: typed path
+   on the left, expandable tree from ABSPATH on the right.
+   ============================================================ */
+.sids-targeted-picker {
+    margin-top: 14px;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px dashed var(--sids-border);
+    border-radius: 10px;
+}
+.sids-targeted-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 18px;
+}
+@media (max-width: 880px) {
+    .sids-targeted-grid { grid-template-columns: 1fr; }
+}
+.sids-targeted-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sids-text);
+    margin-bottom: 6px;
+}
+.sids-targeted-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--sids-border);
+    color: var(--sids-heading);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    font-size: 12px;
+}
+.sids-targeted-tree {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+    max-height: 380px;
+    overflow: auto;
+    padding: 8px;
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    font-size: 12px;
+}
+.sids-fs-loading {
+    padding: 12px;
+    color: var(--sids-text);
+    opacity: 0.6;
+}
+.sids-fs-path {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--sids-border);
+    margin-bottom: 6px;
+    color: var(--sids-text);
+}
+.sids-fs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.sids-fs-row {
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    color: var(--sids-text);
+    user-select: none;
+}
+.sids-fs-row:hover {
+    background: rgba(6, 182, 212, 0.10);
+    color: var(--sids-heading);
+}
+.sids-fs-dir { color: var(--sids-cyan); }
+.sids-fs-up  { color: var(--sids-text); opacity: 0.7; }
+.sids-fs-file.selected {
+    background: rgba(6, 182, 212, 0.25) !important;
+    color: var(--sids-heading);
+}
+.sids-fs-size {
+    float: right;
+    opacity: 0.5;
+    font-size: 11px;
+}
+.sids-fs-empty {
+    padding: 6px 8px;
+    opacity: 0.6;
+}
+
+/* Re-run ML button inline result text in Forensics Lab */
+.sids-ml-rerun-result {
+    margin-left: 8px;
+    font-size: 12px;
+    color: var(--sids-text);
+}
+
+/* ============================================================
+   Targeted-scan rich result card. Shown in the Action Center's
+   summary slot after a Targeted File Scan completes. Three step
+   cards (FIM / ML / LLM) + a footer with the Forensics deep-link.
+   ============================================================ */
+.sids-targeted-result {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--sids-border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 8px;
+}
+.sids-targeted-result-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--sids-border);
+    margin-bottom: 14px;
+}
+.sids-targeted-result-filename {
+    font-size: 14px;
+    margin-bottom: 6px;
+    word-break: break-all;
+}
+.sids-targeted-result-verdict {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+.sids-targeted-result-label {
+    color: var(--sids-heading);
+    font-weight: 600;
+}
+.sids-targeted-result-route {
+    color: var(--sids-text);
+    opacity: 0.7;
+    font-size: 12px;
+}
+.sids-targeted-result-route code {
+    background: rgba(6,182,212,0.10);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+.sids-targeted-result-duration {
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    font-size: 11px;
+    color: var(--sids-text);
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+.sids-targeted-result-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+}
+@media (max-width: 960px) {
+    .sids-targeted-result-cards { grid-template-columns: 1fr; }
+}
+.sids-targeted-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    padding: 14px;
+}
+.sids-targeted-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--sids-heading);
+    font-size: 13px;
+}
+.sids-targeted-card-icon { font-size: 16px; }
+.sids-targeted-card-body {
+    color: var(--sids-text);
+    font-size: 12px;
+    line-height: 1.55;
+}
+.sids-targeted-card-meta {
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    font-size: 11px;
+    color: var(--sids-text);
+    opacity: 0.6;
+}
+.sids-targeted-scores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 4px;
+}
+.sids-targeted-scores > div {
+    background: rgba(0,0,0,0.15);
+    padding: 6px 8px;
+    border-radius: 5px;
+    text-align: center;
+}
+.sids-targeted-scores span {
+    display: block;
+    font-size: 10px;
+    color: var(--sids-text);
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+.sids-targeted-scores strong {
+    display: block;
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    font-size: 13px;
+    color: var(--sids-cyan);
+}
+.sids-targeted-llm-reason {
+    background: rgba(0,0,0,0.15);
+    padding: 8px 10px;
+    border-left: 3px solid var(--sids-cyan);
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    line-height: 1.55;
+    margin-bottom: 4px;
+}
+.sids-targeted-result-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.sids-targeted-result-actions .button {
+    font-size: 13px;
+}
+
+/* Pill colors used by the targeted-scan cards (in case any are missing
+   from the earlier definitions). All use the established palette. */
+.sids-pill-green  { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+.sids-pill-cyan   { background: rgba(6,182,212,0.15); color: var(--sids-cyan); border: 1px solid rgba(6,182,212,0.35); }
+.sids-pill-yellow { background: rgba(234,179,8,0.15);  color: #facc15; border: 1px solid rgba(234,179,8,0.35); }
+.sids-pill-red    { background: rgba(239,68,68,0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+.sids-pill-gray   { background: rgba(148,163,184,0.15); color: #94a3b8; border: 1px solid rgba(148,163,184,0.35); }
+
+/* ============================================================
+   Stat tile grid — used by FIM/Active Defense/Immutability/
+   Full Sweep summary cards. Severity classes color the big
+   number: good=green, neutral=gray, warn=yellow, severe=red.
+   ============================================================ */
+.sids-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.sids-stat-tile {
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid var(--sids-border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    text-align: center;
+}
+.sids-stat-value {
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 4px;
+    color: var(--sids-heading);
+}
+.sids-stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sids-text);
+    opacity: 0.7;
+    line-height: 1.3;
+}
+/* Severity tints — applied to the big number only, keep the label neutral. */
+.sids-stat-good   .sids-stat-value { color: #4ade80; }
+.sids-stat-good                    { border-color: rgba(34,197,94,0.30); background: rgba(34,197,94,0.05); }
+.sids-stat-warn   .sids-stat-value { color: #facc15; }
+.sids-stat-warn                    { border-color: rgba(234,179,8,0.35); background: rgba(234,179,8,0.06); }
+.sids-stat-severe .sids-stat-value { color: #f87171; }
+.sids-stat-severe                  { border-color: rgba(239,68,68,0.40); background: rgba(239,68,68,0.07); }
+.sids-stat-neutral .sids-stat-value { color: var(--sids-cyan); }
+
+/* ============================================================
+   Sortable column headers — vanilla JS sort, no DataTables needed.
+   Every .sids-table thead th gets `cursor: pointer` and a hover state;
+   the active sort column carries an inline arrow indicator.
+   To opt a column OUT (e.g. "Actions" buttons), add data-sids-no-sort
+   on the <th>.
+   ============================================================ */
+.sids-table thead th.sids-sortable {
+    cursor: pointer;
+    user-select: none;
+    position: sticky;  /* preserve sticky-thead from earlier rule */
+    top: 0;
+    z-index: 2;
+}
+.sids-table thead th.sids-sortable:hover {
+    background: rgba(6, 182, 212, 0.12) !important;
+    color: var(--sids-cyan);
+}
+.sids-table thead th.sids-sortable::after {
+    content: '⇅';
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 10px;
+    opacity: 0.35;
+    transition: opacity 120ms ease;
+}
+.sids-table thead th.sids-sortable:hover::after {
+    opacity: 0.85;
+}
+.sids-table thead th.sids-sort-asc::after,
+.sids-table thead th.sids-sort-desc::after {
+    opacity: 1;
+    color: var(--sids-cyan);
+}
+.sids-table thead th.sids-sort-asc::after  { content: '▲'; }
+.sids-table thead th.sids-sort-desc::after { content: '▼'; }
+/* Opt-out marker (e.g. action columns with buttons). */
+.sids-table thead th[data-sids-no-sort] {
+    cursor: default;
+}
+.sids-table thead th[data-sids-no-sort]::after { content: none; }
+
+/* ============================================================
+   Notifications — grouped checkbox catalog in Settings tab.
+   Three column grid on wide screens, stacks on narrow. Each group
+   is a fieldset with its own intro + Select-all/none controls.
+   ============================================================ */
+.sids-notify-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-top: 6px;
+}
+@media (max-width: 1200px) { .sids-notify-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width:  720px) { .sids-notify-grid { grid-template-columns: 1fr; } }
+
+.sids-notify-group {
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: rgba(15, 23, 42, 0.5);
+    margin: 0;
+}
+.sids-notify-group legend {
+    font-weight: 700;
+    color: var(--sids-heading);
+    padding: 0 6px;
+    font-size: 13px;
+}
+.sids-notify-group-critical      legend { color: #f87171; }
+.sids-notify-group-informational legend { color: #facc15; }
+.sids-notify-group-admin         legend { color: var(--sids-cyan); }
+
+.sids-notify-group-desc {
+    margin: 4px 0 10px;
+    font-size: 11px;
+    color: var(--sids-text);
+    opacity: 0.7;
+    line-height: 1.4;
+}
+.sids-notify-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.sids-notify-list li {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--sids-text);
+}
+.sids-notify-list label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    cursor: pointer;
+}
+.sids-notify-list input[type="checkbox"] {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+.sids-warn-text {
+    color: #facc15 !important;
+    background: rgba(234, 179, 8, 0.08);
+    border-left: 3px solid rgba(234, 179, 8, 0.55);
+    padding: 8px 10px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 6px !important;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sids-notify-group-actions {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--sids-border);
+    font-size: 11px;
+}
+.sids-notify-toggle-all {
+    color: var(--sids-cyan);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+}
+.sids-notify-toggle-all:hover { text-decoration: underline; }
+
+/* FIM Baseline drift-time hint next to the status pill. */
+.sids-fim-drift-time {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 10px;
+    color: var(--sids-text);
+    opacity: 0.55;
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+/* FIM Baseline file cell — parent dir as a secondary label, filename
+   emphasized. Both inherit the parent <code class="sids-code"> color
+   (cyan in tables) so the contrast against the cell background is the
+   one the rest of the design already vetted. We only vary opacity and
+   weight, never the hue, so we can't accidentally pick a near-bg color. */
+.sids-path-dir {
+    color: inherit;
+    opacity: 0.50;
+    font-size: 11px;
+}
+.sids-path-file {
+    color: inherit;
+    opacity: 1;
+    font-weight: 700;
+}
+
+/* FIM Baseline row-level Options column — compact icon-button group. */
+.sids-fim-actions {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   Width + text contrast adjustments for action-bearing tables.
+   The Options column should shrink to its content (the icon-button
+   group) so the leading data columns (IP, file, time, etc.) get
+   the rest of the row width. Without these, the browser distributes
+   space evenly and the IP/file column gets squished.
+   ============================================================ */
+.sids-table th[data-sids-no-sort],
+.sids-table td:has(.sids-fim-actions) {
+    width: 1%;
+    white-space: nowrap;
+}
+/* Same for the cell that contains the action button group, even if
+   the th[data-sids-no-sort] selector doesn't catch it. */
+.sids-table .sids-fim-actions {
+    /* Already inline-flex above — this just guards against parent shrink. */
+    min-width: max-content;
+}
+
+/* Tone the body-row text down a notch — closer to the muted-text
+   palette so it doesn't compete with headings and code chips for
+   attention. Affects all .sids-table tbody cells. */
+.sids-table tbody tr td {
+    color: var(--sids-text);
+    opacity: 0.88;
+}
+.sids-table tbody tr:hover td {
+    opacity: 1;
+}
+/* Code chips, pills, and option buttons keep their own brightness. */
+.sids-table tbody tr td code,
+.sids-table tbody tr td .sids-code,
+.sids-table tbody tr td .sids-pill,
+.sids-table tbody tr td .sids-icon-btn {
+    opacity: 1;
+}
+.sids-icon-btn {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--sids-border);
+    color: var(--sids-text);
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+.sids-icon-btn:hover {
+    background: rgba(6, 182, 212, 0.18);
+    color: var(--sids-cyan);
+    border-color: rgba(6, 182, 212, 0.55);
+}
+.sids-icon-btn:active { transform: translateY(1px); }
+.sids-icon-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+.sids-icon-btn.sids-icon-accept {
+    color: #4ade80;
+    border-color: rgba(34, 197, 94, 0.35);
+}
+.sids-icon-btn.sids-icon-accept:hover {
+    background: rgba(34, 197, 94, 0.20);
+    color: #4ade80;
+    border-color: rgba(34, 197, 94, 0.65);
+}
+.sids-no-actions {
+    font-size: 11px;
+    color: var(--sids-text);
+    opacity: 0.45;
+    font-style: italic;
+}
+
+/* XAI Lab mean-score cell colors — match the locked decision rule's bands. */
+.sids-mean-block { color: #f87171; font-weight: 700; }   /* mean ≥ 0.85 → BLOCK */
+.sids-mean-warn  { color: #facc15; font-weight: 700; }   /* mean ≥ 0.60 → QUAR  */
+.sids-mean-pass  { color: #4ade80; font-weight: 600; }   /* mean <  0.60 → PASS */
+.sids-scores     { color: var(--sids-text); opacity: 0.55; font-size: 11px; margin-left: 4px; }
+.sids-muted      { color: var(--sids-text); opacity: 0.45; font-style: italic; }
+
+/* ── C2 drawer (Show details from C2 Surveillance) ── */
+.sids-drawer-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin: 6px 0 12px;
+}
+.sids-drawer-tile {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+}
+.sids-drawer-tile .sids-tile-num   { font-size: 22px; font-weight: 700; color: var(--sids-heading); line-height: 1; }
+.sids-drawer-tile .sids-tile-label { font-size: 11px; color: var(--sids-text); opacity: 0.65; margin-top: 4px; }
+.sids-drawer-tile.sids-tile-bad    { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.08); }
+.sids-drawer-tile.sids-tile-bad .sids-tile-num    { color: #f87171; }
+.sids-drawer-tile.sids-tile-ok     { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.08); }
+.sids-drawer-tile.sids-tile-ok .sids-tile-num     { color: #4ade80; }
+
+.sids-drawer-action-row { margin: 10px 0 16px; }
+
+/* Key-fact list (Host / Resolved IP / Status / First / Last). */
+.sids-drawer-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 4px;
+    margin: 4px 0 14px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--sids-border);
+    border-radius: 8px;
+    font-size: 12px;
+}
+.sids-drawer-facts dt { font-weight: 600; color: var(--sids-text); opacity: 0.7; }
+.sids-drawer-facts dd { margin: 0; color: var(--sids-text); }
+
+/* Direction filter chip bar inside the drawer. */
+.sids-drawer-filterbar {
+    display: flex;
+    gap: 6px;
+    margin: 4px 0 8px;
+}
+.sids-drawer-filterbar .sids-chip {
+    background: transparent;
+    border: 1px solid var(--sids-border);
+    color: var(--sids-text);
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 11px;
+}
+.sids-drawer-filterbar .sids-chip:hover { border-color: rgba(34,211,238,0.55); color: #67e8f9; }
+.sids-drawer-filterbar .sids-chip.sids-chip-active {
+    background: rgba(34,211,238,0.12);
+    border-color: var(--sids-cyan);
+    color: #67e8f9;
+}
+
+/* Flow table — slimmer rows than the default sids-drawer-table. */
+.sids-drawer-flow-table th,
+.sids-drawer-flow-table td { padding: 5px 8px; font-size: 11.5px; }
+.sids-drawer-flow-table .sids-c2-url {
+    display: inline-block;
+    max-width: 230px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+.sids-icon-btn.sids-icon-danger {
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.35);
+}
+.sids-icon-btn.sids-icon-danger:hover {
+    background: rgba(239, 68, 68, 0.20);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.65);
+}

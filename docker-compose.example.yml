@@ -1,0 +1,82 @@
+# Smart-IDS — example stack
+# ---------------------------------------------------------------------------
+# Copy to `docker-compose.yml` and adjust paths/credentials for your machine.
+# Secrets are read from a sibling `.env` file (git-ignored). Create one with:
+#
+#   WORDPRESS_DB_PASSWORD=change-me
+#   MARIADB_ROOT_PASSWORD=change-me
+#   SMART_IDS_API_KEY=$(openssl rand -hex 16)
+#
+# The plugin is bind-mounted into a stock WordPress install so edits go live.
+# ---------------------------------------------------------------------------
+
+services:
+
+  wordpress:
+    build:
+      context: .
+      dockerfile: docker/wordpress.Dockerfile
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN          # required for the Layer 1/2 iptables actions
+      - LINUX_IMMUTABLE    # required for chattr-based immutability remediation
+    environment:
+      WORDPRESS_DB_HOST:      db
+      WORDPRESS_DB_USER:      ${WORDPRESS_DB_USER:-wpuser}
+      WORDPRESS_DB_PASSWORD:  ${WORDPRESS_DB_PASSWORD:?set in .env}
+      WORDPRESS_DB_NAME:      ${WORDPRESS_DB_NAME:-wordpress}
+      WORDPRESS_TABLE_PREFIX: ${WORDPRESS_TABLE_PREFIX:-wp_}
+      WORDPRESS_DEBUG:        1
+    volumes:
+      # A stock WordPress install on the host; the plugin is mounted into it.
+      - ./wordpress:/var/www/html
+      - .:/var/www/html/wp-content/plugins/smart-ids
+    ports:
+      - "8080:80"
+    networks: [sids]
+    depends_on:
+      - db
+      - ml-engine
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?set in .env}
+      MARIADB_DATABASE:      ${WORDPRESS_DB_NAME:-wordpress}
+      MARIADB_USER:          ${WORDPRESS_DB_USER:-wpuser}
+      MARIADB_PASSWORD:      ${WORDPRESS_DB_PASSWORD:?set in .env}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks: [sids]
+
+  ml-engine:
+    build: ./ml-engine
+    restart: unless-stopped
+    environment:
+      SMART_IDS_API_KEY: ${SMART_IDS_API_KEY:?set in .env}
+    networks: [sids]
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+    networks: [sids]
+    depends_on: [db]
+
+volumes:
+  db_data:
+
+networks:
+  sids:
+    driver: bridge
+    ipam:
+      config:
+        # Pin the subnet to avoid clashing with a host VPN / VMware vmnet on the
+        # same range (a /24 vmnet shadows the Docker /16 route and breaks
+        # host->container access). Change this if 172.31.0.0/16 is taken on your host.
+        - subnet: 172.31.0.0/16

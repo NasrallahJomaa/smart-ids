@@ -1,0 +1,192 @@
+{
+  "version": "2.0",
+  "trained_at": "2026-05-15 10:21:22 UTC",
+  "training_seconds": 1448.1,
+  "corpus": {
+    "train_benign": 27460,
+    "train_malicious": 4784,
+    "holdout_benign": 5811,
+    "holdout_malicious": 91
+  },
+  "feature_count": 58,
+  "random_forest": {
+    "train_split": {
+      "accuracy": 0.9705380679175066,
+      "precision": 0.9506462984723855,
+      "recall": 0.845350052246604,
+      "f1": 0.8949115044247787,
+      "confusion_matrix": {
+        "tn": 5450,
+        "fp": 42,
+        "fn": 148,
+        "tp": 809
+      },
+      "fp_rate": 0.00764748725418791,
+      "support": {
+        "benign": 5492,
+        "malicious": 957
+      }
+    },
+    "holdout": {
+      "accuracy": 0.9933920704845814,
+      "precision": 0.7241379310344828,
+      "recall": 0.9230769230769231,
+      "f1": 0.8115942028985508,
+      "confusion_matrix": {
+        "tn": 5779,
+        "fp": 32,
+        "fn": 7,
+        "tp": 84
+      },
+      "fp_rate": 0.005506797453106178,
+      "support": {
+        "benign": 5811,
+        "malicious": 91
+      }
+    }
+  },
+  "ngram": {
+    "train_split": {
+      "accuracy": 0.9176616529694527,
+      "precision": 0.7925824175824175,
+      "recall": 0.6029258098223615,
+      "f1": 0.68486646884273,
+      "confusion_matrix": {
+        "tn": 5341,
+        "fp": 151,
+        "fn": 380,
+        "tp": 577
+      },
+      "fp_rate": 0.02749453750910415,
+      "support": {
+        "benign": 5492,
+        "malicious": 957
+      }
+    },
+    "holdout": {
+      "accuracy": 0.9667909183327685,
+      "precision": 0.31316725978647686,
+      "recall": 0.967032967032967,
+      "f1": 0.4731182795698925,
+      "confusion_matrix": {
+        "tn": 5618,
+        "fp": 193,
+        "fn": 3,
+        "tp": 88
+      },
+      "fp_rate": 0.03321287213904663,
+      "support": {
+        "benign": 5811,
+        "malicious": 91
+      }
+    }
+  },
+  "ensemble_holdout": {
+    "accuracy": 0.9954252795662487,
+    "precision": 0.7857142857142857,
+    "recall": 0.967032967032967,
+    "f1": 0.8669950738916257,
+    "confusion_matrix": {
+      "tn": 5787,
+      "fp": 24,
+      "fn": 3,
+      "tp": 88
+    },
+    "fp_rate": 0.004130098089829634,
+    "support": {
+      "benign": 5811,
+      "malicious": 91
+    }
+  },
+  "feature_importance_top15": [
+    {
+      "feature": "weighted_risk_score",
+      "importance": 0.19606
+    },
+    {
+      "feature": "dangerous_chains_count",
+      "importance": 0.11905
+    },
+    {
+      "feature": "eval_count",
+      "importance": 0.05027
+    },
+    {
+      "feature": "base64_decode_count",
+      "importance": 0.0492
+    },
+    {
+      "feature": "local_file_read_count",
+      "importance": 0.04441
+    },
+    {
+      "feature": "max_window_entropy",
+      "importance": 0.04038
+    },
+    {
+      "feature": "eval_node_density",
+      "importance": 0.03984
+    },
+    {
+      "feature": "base64_node_density",
+      "importance": 0.03975
+    },
+    {
+      "feature": "short_var_ratio",
+      "importance": 0.03686
+    },
+    {
+      "feature": "function_definition_count",
+      "importance": 0.03631
+    },
+    {
+      "feature": "global_entropy",
+      "importance": 0.02778
+    },
+    {
+      "feature": "variable_function_call_count",
+      "importance": 0.02577
+    },
+    {
+      "feature": "string_concat_density",
+      "importance": 0.01774
+    },
+    {
+      "feature": "file_get_contents_count",
+      "importance": 0.01767
+    },
+    {
+      "feature": "avg_var_length",
+      "importance": 0.01742
+    }
+  ],
+  "size_shortcut_audit": {
+    "per_bucket": [
+      {
+        "bucket": "Q1 (smallest 25%)",
+        "n": 1453,
+        "fp_rate": 0.0027529249827942187
+      },
+      {
+        "bucket": "Q2",
+        "n": 1452,
+        "fp_rate": 0.003443526170798898
+      },
+      {
+        "bucket": "Q3",
+        "n": 1453,
+        "fp_rate": 0.0041293874741913286
+      },
+      {
+        "bucket": "Q4 (largest 25%)",
+        "n": 1453,
+        "fp_rate": 0.01169993117687543
+      }
+    ],
+    "size_shortcut_detected": true,
+    "high_size_correlation_features": [],
+    "length_in_top10": false,
+    "file_length_rank": 17,
+    "file_length_importance": 0.01607232393910304
+  }
+}
