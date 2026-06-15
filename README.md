@@ -126,3 +126,5 @@ own or are authorized to test. See [SECURITY.md](SECURITY.md).
 ## License
 
 [GPL-2.0-or-later](LICENSE) © 2026 Nasrallah Jomaa & Ahmed Garma.
+
+## Waiting for your critiques so we all can improve :) 
